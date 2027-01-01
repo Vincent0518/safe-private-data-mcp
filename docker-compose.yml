@@ -1,0 +1,13 @@
+services:
+  safe-private-data-mcp:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      MCP_API_TOKEN: ${MCP_API_TOKEN:?Set MCP_API_TOKEN in .env}
+      DATA_ROOT: /app/sample_data
+      AUDIT_LOG: /app/logs/audit.jsonl
+      ALLOW_CONTROLLED_WRITES: ${ALLOW_CONTROLLED_WRITES:-true}
+    volumes:
+      - ./sample_data:/app/sample_data:rw
+      - ./logs:/app/logs
